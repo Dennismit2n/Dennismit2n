@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Gee Tee Auto-MAP+: das App-Symbol (assets/icons/icon.svg der App), eigene Zeichnung. Kartennadel im
+       Verlauf des Vice-Abends mit Haken, auf nachtvioletter Platte mit Rahmen und vier Weißgold-Schrauben.
+       Die erste Fläche ist ein Vollton, damit readme-bauen.mjs der Profil-README ihr den feinen Rand geben
+       kann. Die Verläufe tragen den Vorsatz am-, weil das Symbol auch eingebettet neben anderen steht. -->
+  <defs>
+    <linearGradient id="am-v" x1="0" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#3c5fce"/>
+      <stop offset=".22" stop-color="#4840c0"/>
+      <stop offset=".42" stop-color="#9d4cc8"/>
+      <stop offset=".62" stop-color="#d834bb"/>
+      <stop offset=".82" stop-color="#fd7582"/>
+      <stop offset="1" stop-color="#fd934b"/>
+    </linearGradient>
+    <radialGradient id="am-a" cx=".3" cy=".25" r=".8">
+      <stop offset="0" stop-color="#4a1b68"/>
+      <stop offset="1" stop-color="#4a1b68" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="am-s" cx=".66" cy=".3" r=".78">
+      <stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f1e4bc"/><stop offset="1" stop-color="#7a6226"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="12" fill="#1c002c" stroke="#6E7681" stroke-width="2"/>
+  <rect width="64" height="64" rx="12" fill="url(#am-a)"/>
+  <rect x="5.5" y="5.5" width="53" height="53" fill="none" stroke="#9a8bd0" stroke-opacity=".45" stroke-width=".7"/>
+  <g fill="url(#am-s)">
+    <circle cx="8.75" cy="8.75" r="1.5"/><circle cx="55.25" cy="8.75" r="1.5"/><circle cx="8.75" cy="55.25" r="1.5"/><circle cx="55.25" cy="55.25" r="1.5"/>
+  </g>
+  <path d="M32 13c-8.75 0-15.5 6.5-15.5 15 0 10.75 15.5 24 15.5 24s15.5-13.25 15.5-24c0-8.5-6.75-15-15.5-15z" fill="url(#am-v)"/>
+  <circle cx="32" cy="28.25" r="5.75" fill="#1c002c"/>
+  <path d="M29.25 28.25l1.9 1.9 3.6-3.9" fill="none" stroke="#8bc5c9" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

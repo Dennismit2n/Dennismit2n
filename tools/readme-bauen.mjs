@@ -97,7 +97,14 @@ const SAMMEL_KACHELN = {
 const KURZ_SONDERFAELLE = {
   craftionary: 'Minecraft-Rezepte, Fundorte und /give-Befehle',
   ruestkammer: 'Meta-Builds und Time to Kill für Modern Warfare 4',
+  // Gee Tee Auto-MAP+ ist ein Fanprojekt: die Karte sagt, dass es nicht zu Rockstar gehört.
+  automap: 'Inoffizielle Karte für GTA VI, nicht verbunden mit Rockstar Games oder Take-Two',
 };
+// Pflichtsatz hinter der Beschreibung in Liste und alt-Text (Fanprojekt zu einem fremden Spiel).
+const HINWEIS = {
+  automap: { de: 'Inoffiziell, nicht verbunden mit Rockstar Games oder Take-Two.', en: 'Unofficial, not affiliated with Rockstar Games or Take-Two.' },
+};
+const mitHinweis = (key, text, sprache) => (HINWEIS[key] ? `${text} ${HINWEIS[key][sprache]}` : text);
 const ZUSATZ_EN = {
   zaehlwerk: 'Plus the [Zählwerk Ticker](https://github.com/Dennismit2n/zaehlwerk-ticker/releases/latest) for Windows.',
   ticker: 'Plus the [Besucher-Ticker App](https://dennismit2n.github.io/besucher-ticker-app/) for your phone.',
@@ -425,7 +432,7 @@ function zahlenTeil(sprache) {
 function liste(werkzeuge, texte, sprache) {
   return werkzeuge.map((w, i) => {
     const name = w.nameKey ? texte[sprache][w.nameKey] : w.name;
-    const beschreibung = texte[sprache][`${w.key}Desc`];
+    const beschreibung = mitHinweis(w.key, texte[sprache][`${w.key}Desc`], sprache);
     return `${i + 1}. <a href="${w.url}"><img src="assets/werkzeuge/${w.iconDatei}" width="24" height="24" alt="" align="top"> <b>${escHtml(name)}</b></a> · ${ART_TEXT[sprache][w.art]}<br>`
       + escHtml(beschreibung) + (ZUSATZ_EN[w.key] && sprache === 'en' ? `<br>${ZUSATZ_EN[w.key]}` : '');
   }).join('\n');
@@ -595,7 +602,7 @@ const teile = {
   zahlen: zahlenTeil('de'),
   'zahlen:en': zahlenTeil('en'),
   kaffee: `<a href="https://buymeacoffee.com/dennis_mit_2n">${bild('kaffee', 'Kaffee spendieren · Buy me a coffee', 350)}</a>`,
-  karten: '<p align="center" lang="de">' + werkzeuge.map((w) => `<a href="${w.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/karten/${w.key}-dunkel.svg"><img src="assets/karten/${w.key}-hell.svg" width="${KACHEL_ANZEIGE}" alt="${escHtml(`${w.anzeigename}, ${ART_TEXT.de[w.art]}: ${w.beschreibung}`)}"></picture></a>`).join('') + '</p>',
+  karten: '<p align="center" lang="de">' + werkzeuge.map((w) => `<a href="${w.url}"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/karten/${w.key}-dunkel.svg"><img src="assets/karten/${w.key}-hell.svg" width="${KACHEL_ANZEIGE}" alt="${escHtml(`${w.anzeigename}, ${ART_TEXT.de[w.art]}: ${mitHinweis(w.key, w.beschreibung, 'de')}`)}"></picture></a>`).join('') + '</p>',
   'werkzeuge:en': liste(werkzeuge, texte, 'en'),
   'schildchen:sprachen': schildchenTeile.sprachen,
   'schildchen:etwas': schildchenTeile.etwas,
